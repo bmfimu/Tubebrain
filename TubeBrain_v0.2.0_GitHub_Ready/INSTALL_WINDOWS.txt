@@ -1,0 +1,72 @@
+TUBEBRAIN v0.2.0 — WINDOWS INSTALLATION
+
+Requirements
+------------
+- Windows 10 or Windows 11
+- Python 3.10 or newer
+- PowerShell
+- Internet connection
+- A normal OpenRouter API key that is allowed to make model calls
+
+Installation
+------------
+1. Download TubeBrain_v0.2.0_GitHub_Ready.zip.
+2. Right-click the ZIP and choose Extract All.
+3. Open the extracted TubeBrain_v0.2.0_GitHub_Ready folder.
+4. Double-click START_TUBEBRAIN.cmd.
+
+The launcher will:
+- locate Python;
+- create .venv inside this user's TubeBrain folder;
+- install dependencies into that local virtual environment;
+- select an available local port starting at 8766;
+- start TubeBrain;
+- open the local browser page.
+
+The local address is normally:
+http://127.0.0.1:8766
+
+First use
+---------
+1. Paste a normal OpenRouter model-call API key.
+2. Click Connect and verify key.
+3. Enter a name and purpose for the AI brain.
+4. Load the current model list or enter an exact OpenRouter model ID.
+5. Optionally save the brain profile. The API key is not stored with it.
+6. Choose a project type and enter a real task.
+7. Click Run this brain experience.
+8. Review the Functional Operational Experience panel, EEL2 state, answer, and supporting sensors.
+9. Rate the answer to update project fit locally.
+
+Upgrade from TubeBrain 0.1.x
+----------------------------
+Close both versions first.
+
+Copy only:
+data\tubebrain.db
+
+from the old folder into the new v0.2.0 data folder. TubeBrain automatically migrates the database schema while preserving existing runs.
+
+Do not copy:
+- .venv
+- app.py
+- tubebrain source files
+- templates
+- static
+
+Testing
+-------
+Open PowerShell in the extracted folder and run:
+
+Set-ExecutionPolicy -Scope Process Bypass
+.\RUN_TESTS.ps1
+
+Troubleshooting
+---------------
+Run:
+
+.\CHECK_TUBEBRAIN.ps1
+
+Security
+--------
+The API key is held in Python process memory only. It is not saved in SQLite, brain profiles, exports, or source files. Closing TubeBrain forgets the key.

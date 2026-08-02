@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TubeBrain — EEL2 AI Nervous-System Laboratory</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <div>
+      <div class="brand">TubeBrain</div>
+      <div class="tagline">Connect a model brain. Run real work. Observe its EEL2 operational nervous-system state.</div>
+    </div>
+    <div class="version">v{{ version }}</div>
+  </header>
+
+  <main class="layout">
+    <section class="hero panel">
+      <div>
+        <div class="eyebrow">LOCAL AI NERVOUS-SYSTEM LABORATORY</div>
+        <h1>See how an AI brain operates under your real project workload.</h1>
+        <p>TubeBrain lets you manually define an AI brain, connect it through your own OpenRouter key, run controlled research, student, coding, mathematics, writing, or general tasks, and study its functional operating experience through EEL2.</p>
+      </div>
+      <div class="hero-points">
+        <div><strong>Not just counters</strong><span>Tokens, timing, cost, completion, and truncation are sensor channels—not the final meaning.</span></div>
+        <div><strong>EEL2 relational state</strong><span>Normalized activation, directed channel relationships, sign branches, field movement, stability, adaptation, and strain.</span></div>
+        <div><strong>Local and credit-aware</strong><span>One provider call per Run click. No silent retries, brain switching, or extra paid interpretation calls.</span></div>
+      </div>
+    </section>
+
+    <section class="panel connection-panel">
+      <div class="section-heading">
+        <div>
+          <h2>1. Connect your OpenRouter access</h2>
+          <p>The key is verified before use and held only in the running Python process. It is not saved in the database or brain profile.</p>
+        </div>
+        <span id="keyBadge" class="badge neutral">Not connected</span>
+      </div>
+      <div class="inline-form">
+        <input id="apiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="sk-or-v1-..." aria-label="OpenRouter API key">
+        <button id="saveKeyBtn" class="primary">Connect and verify key</button>
+        <button id="testKeyBtn" class="secondary">Test key</button>
+        <button id="removeKeyBtn" class="danger ghost">Forget key</button>
+      </div>
+      <div id="keyMessage" class="status-line">Paste a normal OpenRouter model-call key. Management and provisioning keys are not accepted.</div>
+      <p class="key-help">HTTP 401 means OpenRouter rejected the credential. Common copied forms such as <code>Bearer sk-or-...</code> and <code>OPENROUTER_API_KEY=sk-or-...</code> are normalized automatically.</p>
+    </section>
+
+    <section class="panel brain-panel">
+      <div class="section-heading">
+        <div>
+          <h2>2. Define the AI brain you are testing</h2>
+          <p>A brain profile gives the model a local identity, purpose, model connection, and instructions. The profile never stores the API key.</p>
+        </div>
+      </div>
+
+      <div class="saved-brain-row">
+        <label>
+          Saved local brain profile
+          <select id="brainProfileSelect">
+            <option value="">New unsaved brain</option>
+          </select>
+        </label>
+        <button id="loadBrainBtn" class="secondary">Load selected</button>
+        <button id="saveBrainBtn" class="primary">Save brain profile</button>
+        <button id="deleteBrainBtn" class="danger ghost">Delete profile</button>
+      </div>
+
+      <input id="brainProfileId" type="hidden">
+      <div class="grid two">
+        <label>
+          Brain name
+          <input id="brainName" type="text" value="My TubeBrain" maxlength="120" placeholder="Example: Research Brain Alpha">
+        </label>
+        <label>
+          Provider
+          <input id="providerName" type="text" value="OpenRouter" disabled>
+        </label>
+      </div>
+
+      <label>
+        Brain purpose and test notes
+        <textarea id="brainPurpose" rows="3" maxlength="4000" placeholder="Example: A brain I am testing for college research, source explanation, and long-form synthesis."></textarea>
+      </label>
+
+      <div class="model-picker">
+        <div class="model-actions">
+          <button id="loadModelsBtn" class="secondary">Load current model list</button>
+          <input id="modelSearch" type="search" placeholder="Filter models by name or ID">
+        </div>
+        <label>
+          Model brain
+          <select id="modelSelect">
+            <option value="">Load models or enter an exact ID below</option>
+          </select>
+        </label>
+        <label>
+          Exact model ID override
+          <input id="manualModel" type="text" placeholder="provider/model-id">
+        </label>
+        <div id="modelDetails" class="model-details">No model loaded.</div>
+      </div>
+
+      <label>
+        Brain instructions
+        <textarea id="systemPrompt" rows="5" placeholder="Leave empty to use the selected project-type instructions. Save the profile to reuse custom instructions."></textarea>
+      </label>
+    </section>
+
+    <section class="panel test-panel">
+      <div class="section-heading">
+        <div>
+          <h2>3. Configure the project experience</h2>
+          <p>For meaningful comparisons, use the same prompt, project type, temperature, and output limit across multiple brains.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <label>
+          Project type
+          <select id="projectType">
+            {% for key, preset in presets.items() %}
+              <option value="{{ key }}">{{ preset.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Test/project name
+          <input id="projectName" type="text" value="My first TubeBrain test" maxlength="120">
+        </label>
+      </div>
+
+      <div class="grid three compact-grid">
+        <label>
+          Temperature
+          <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.3">
+        </label>
+        <label>
+          Maximum output tokens
+          <input id="maxTokens" type="number" min="1" max="32768" step="100" value="2500">
+        </label>
+        <label>
+          Provider behavior
+          <input type="text" value="Exactly one call per Run click" disabled>
+        </label>
+      </div>
+
+      <label>
+        Project prompt
+        <textarea id="userPrompt" rows="9" placeholder="Enter the real task you want this brain to experience and complete."></textarea>
+      </label>
+
+      <div class="run-row">
+        <button id="runBtn" class="primary large">Run this brain experience</button>
+        <span class="notice">TubeBrain never silently retries, changes brains, verifies with a second model, or continues a truncated response.</span>
+      </div>
+    </section>
+
+    <section id="experiencePanel" class="panel experience-panel hidden">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">FUNCTIONAL OPERATIONAL EXPERIENCE</div>
+          <h2 id="experienceHeadline">EEL2 experience</h2>
+          <p id="experienceSummary"></p>
+        </div>
+        <span id="experienceBadge" class="badge neutral"></span>
+      </div>
+      <div id="experienceDimensions" class="experience-grid"></div>
+      <div class="experience-evidence">
+        <strong>What the current evidence says</strong>
+        <ul id="experienceEvidence"></ul>
+      </div>
+      <p id="experienceCaveat" class="caveat"></p>
+    </section>
+
+    <section id="eel2Panel" class="panel hidden">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">EEL2 AI NERVOUS-SYSTEM STATE</div>
+          <h2>4. Relational operating state</h2>
+          <p>EEL2 reconstructs how measured operational channels move together. It interprets activation, surrounding movement, directed relations, branch organization, and field-to-field change.</p>
+        </div>
+        <span id="eel2StatusBadge" class="badge"></span>
+      </div>
+      <div class="metric-grid" id="eel2Metrics"></div>
+      <div class="eel2-explainer">
+        <div><strong>Stable</strong><span>The current directed field resembles the previous compatible field.</span></div>
+        <div><strong>Moving</strong><span>The brain's relational operating pattern changed noticeably.</span></div>
+        <div><strong>Reorganizing</strong><span>The operational relationships changed substantially. This may be adaptation, strain, a different task, or a different brain—not automatically failure.</span></div>
+      </div>
+      <details open>
+        <summary>Strongest normalized channel movements</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Operational channel</th><th>ρ activation</th><th>Relative change</th><th>Surrounding field</th><th>Forward field</th></tr>
+            </thead>
+            <tbody id="channelRows"></tbody>
+          </table>
+        </div>
+      </details>
+      <details>
+        <summary>What EEL2 is calculating</summary>
+        <div class="formula-notes">
+          <p><strong>Q</strong> is the measured operational state. <strong>r</strong> is rate of change. <strong>ρ</strong> is normalized activation. <strong>P</strong> is surrounding movement. <strong>E*</strong> is signed forward activation. <strong>H</strong> is the directed inverse relational field. <strong>B</strong> records sign branches. <strong>D<sub>H</sub></strong> compares complete relational fields.</p>
+          <p>EEL2 does not prove answer correctness, physical energy, biological feeling, consciousness, or causation. “How it feels” in TubeBrain means the brain's measured functional operating experience.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Raw EEL2 JSON</summary>
+        <pre id="eel2Json" class="json-box"></pre>
+      </details>
+    </section>
+
+    <section id="resultPanel" class="panel result-panel hidden">
+      <div class="section-heading">
+        <div>
+          <h2>5. Brain response and supporting sensors</h2>
+          <p id="resultMeta"></p>
+        </div>
+        <span id="completionBadge" class="badge"></span>
+      </div>
+
+      <div class="metric-grid" id="runMetrics"></div>
+
+      <article class="answer-box">
+        <div class="answer-toolbar">
+          <strong>Brain response</strong>
+          <button id="copyAnswerBtn" class="secondary small">Copy</button>
+        </div>
+        <pre id="answerText"></pre>
+      </article>
+
+      <div id="truncationActions" class="warning-box hidden">
+        <strong>Output was truncated.</strong>
+        <span>The provider reached the selected output limit. Continuing is another explicit API call and may use another credit.</span>
+        <button id="continueBtn" class="warning">Continue only the missing remainder once</button>
+      </div>
+
+      <div class="rating-box">
+        <div>
+          <strong>Your project-quality rating</strong>
+          <p>Your rating is deliberately separate from EEL2. Saving it updates the local project-fit interpretation without making another AI call.</p>
+        </div>
+        <select id="rating">
+          <option value="">Not rated</option>
+          <option value="1">1 — Poor</option>
+          <option value="2">2 — Weak</option>
+          <option value="3">3 — Useful</option>
+          <option value="4">4 — Strong</option>
+          <option value="5">5 — Excellent</option>
+        </select>
+        <input id="ratingNotes" type="text" maxlength="4000" placeholder="Accuracy, reasoning, clarity, usefulness, or project-fit notes">
+        <button id="saveRatingBtn" class="secondary">Save rating and update project fit</button>
+      </div>
+    </section>
+
+    <section class="panel dashboard-panel">
+      <div class="section-heading">
+        <div>
+          <h2>6. Brain-to-project compatibility</h2>
+          <p>Compare named brains by usefulness, completion, EEL2 movement, dominant functional experience, response time, and supporting resource use.</p>
+        </div>
+        <div class="button-group">
+          <button id="refreshDashboardBtn" class="secondary">Refresh</button>
+          <a class="button secondary" href="/api/export/runs.csv">Export CSV</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Named brain</th><th>Model</th><th>Project</th><th>Runs</th><th>Project fit</th>
+              <th>Dominant experience</th><th>Output complete</th><th>Avg rating</th><th>Avg D<sub>H</sub></th><th>Avg response</th><th>Known cost</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Run history</h2>
+          <p>Brain profiles and test results are stored locally. API keys are not stored in <code>data/tubebrain.db</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Brain</th><th>Project</th><th>Model</th><th>Experience</th><th>EEL2 movement</th><th>Tokens</th><th>Response</th><th>Rating</th><th>Export</th></tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+      <details class="danger-zone">
+        <summary>Reset local TubeBrain run history</summary>
+        <div class="inline-form">
+          <input id="resetConfirmation" type="text" placeholder='Type RESET'>
+          <button id="resetBtn" class="danger">Delete local run history</button>
+        </div>
+        <p>Saved brain profiles remain. This resets runs and EEL2 calibration so a new baseline can be learned.</p>
+      </details>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

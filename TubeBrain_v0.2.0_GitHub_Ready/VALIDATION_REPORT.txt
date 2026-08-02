@@ -1,0 +1,95 @@
+TUBEBRAIN v0.2.0 VALIDATION REPORT
+==================================
+
+Candidate:
+TubeBrain_v0.2.0_GitHub_Ready
+
+Scope implemented
+-----------------
+- Manual local AI brain profiles
+- OpenRouter session-memory key connection
+- Named brain identity and purpose
+- Model selection and exact model-ID override
+- Research/student/coding/math/writing/general project modes
+- One provider call per Run click
+- Explicit truncation continuation only
+- Real provider response and usage recording
+- EEL2 operational relational-state calculation
+- Deterministic local functional-operational-experience interpretation
+- Activation, load, responsiveness, context/output pressure, completion,
+  stability, adaptation, efficiency, and project-fit dimensions
+- Human rating kept separate from the EEL2 provider-operation state
+- Brain/project comparison, history, CSV export, and JSON export
+- v0.1.x database migration
+
+Executed validation
+-------------------
+Python compilation: PASS
+JavaScript syntax check with node --check: PASS
+HTML-to-JavaScript ID reference check: PASS (54 referenced IDs, 0 missing)
+Automated tests available in this environment: 34 PASS
+Flask route module: 1 SKIPPED because Flask/Waitress were unavailable in this
+container and package installation was not possible from its disabled package index
+Storage round-trip: PASS
+Brain-profile secret exclusion: PASS
+v0.1 database migration: PASS
+Rating/experience update: PASS
+Reset preserves brain profiles: PASS
+EEL2 rate/sign/null tests: PASS
+EEL2 scale tests: PASS
+EEL2 complete directed relation count: PASS
+EEL2 zero-rho/log handling: PASS
+EEL2 field-distance test: PASS
+New EEL2 support-channel test: PASS
+Functional-experience no-provider-call test: PASS
+Stable/high-rated project-fit test: PASS
+Truncation/reorganization strain test: PASS
+Biological-feeling caveat test: PASS
+Provider result completion semantics: PASS
+Key normalization/redaction tests: PASS
+
+Security/package inspection
+---------------------------
+Real API key included: NO
+SQLite user database included: NO
+Virtual environment included: NO
+Generated exports included: NO
+Personal Windows path included: NO
+Production synthetic metrics included: NO
+Automated tests contain deliberately invalid fake API-key strings: YES
+These test fixtures cannot authenticate and are not used by production code.
+
+Not executed here
+-----------------
+- Real OpenRouter provider call
+- Real API-key validation
+- Windows PowerShell launcher execution
+- Microsoft Edge rendering
+- Flask endpoint tests in a dependency-complete environment
+- Live upgrade using a real v0.1.x user database
+
+The Windows RUN_TESTS.ps1 script installs the project dependencies in the user's
+local .venv and runs the full test suite, including Flask route tests.
+
+Interpretation boundary
+-----------------------
+The Functional Operational Experience panel is deterministic local software logic.
+It consumes real run measurements and the real EEL2 state and makes zero provider
+calls. It describes functional operational behavior, not biological feeling,
+emotion, consciousness, or sentience.
+
+Release status
+--------------
+Source package candidate: READY FOR OWNER WINDOWS ACCEPTANCE TEST
+Public GitHub source upload: READY after a clean extraction and owner acceptance test
+Open-source reuse status: NO LICENSE SELECTED
+
+Fresh package validation
+------------------------
+Fresh ZIP extraction: PASS
+Fresh extracted Python compilation: PASS
+Fresh extracted JavaScript syntax: PASS
+Fresh extracted automated tests: 34 PASS, 1 SKIPPED
+ZIP path-traversal inspection: PASS
+Database files inside ZIP: NONE
+Virtual-environment files inside ZIP: NONE
